@@ -7,7 +7,7 @@ from tkinter import filedialog
 from pathlib import Path
 
 # ==========================================================================
-# 0. CONFIGURACIÓN — AJUSTAR ESTOS NOMBRES A LOS ARCHIVOS REALES DE ESTE BARRIDO
+# 0. CONFIGURACIÓN — BUSCAR LOS ARCHIVOS CORRESPONDIENTES AL BARRIDO Y A LA ADQUISICIÓN
 # ==========================================================================
 
 # Csv con los dutycycles
@@ -47,7 +47,7 @@ NUM_PIXELS_Y = 180
 
 
 # ==========================================================================
-# 1. RECONSTRUIR EL MODELO CINEMÁTICO (idéntico a calculo_dcs.py) — SIN CAMBIOS
+# 1. CARGA DE ARCHIVOS DE CALIBRACIÓN
 # ==========================================================================
 
 promedio_cross_x = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_x_calv1_0107.csv')
@@ -106,7 +106,6 @@ t_adq = df_adq['Tiempo (s)'].values
 n_adq = len(scattering_raw)
 
 print(f"Puntos en secuencia de duty cycles: {n_dutys} | Puntos adquiridos: {n_adq}")
-
 
 # ==========================================================================
 # 3.5 SINCRONIZACIÓN — ANCLADA EN LOS FLYBACKS DE CH1, EN TIEMPO FÍSICO
@@ -316,9 +315,12 @@ plt.show()
 # 4. INTERPOLAR A UNA GRILLA REGULAR Y GRAFICAR — SIN CAMBIOS
 # ==========================================================================
 
+margen_x = 0.1
+margen_y= 0.1
+
 grid_x, grid_y = np.mgrid[
-    x_real.min():x_real.max():complex(NUM_PIXELS_X),
-    y_real.min():y_real.max():complex(NUM_PIXELS_Y)
+    x_real.min()+margen_x:x_real.max()-margen_x:complex(NUM_PIXELS_X),
+    y_real.min()+margen_y:y_real.max()-margen_y:complex(NUM_PIXELS_Y)
 ]
 
 grid_luz = griddata(
