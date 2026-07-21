@@ -50,14 +50,14 @@ NUM_PIXELS_Y = 180
 # 1. CARGA DE ARCHIVOS DE CALIBRACIÓN
 # ==========================================================================
 
-promedio_cross_x = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_x_calv1_0107.csv')
-promedio_cross_y = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_y_calv1_0107.csv')
+promedio_cross_x = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_x_calv1_0107.csv')
+promedio_cross_y = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_y_calv1_0107.csv')
 
 promedio_cross_x = [promedio_cross_x['m'].mean(), 0]
 promedio_cross_y = [promedio_cross_y['m'].mean(), 0]
 
-datos_ajuste_x = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_x_calv1_0107.csv')
-datos_ajuste_y = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_y_calv1_0107.csv')
+datos_ajuste_x = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_x_calv1_0107.csv')
+datos_ajuste_y = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_y_calv1_0107.csv')
 
 promedio_x = datos_ajuste_x[['a', 'b', 'c', 'd']].mean()
 coefs_x = [coef for coef in promedio_x]
@@ -85,7 +85,7 @@ def cinematica_directa(dcx, dcy):
 # 2. CARGAR LA SECUENCIA DE DUTY CYCLES PROGRAMADA (posición real objetivo)
 # ==========================================================================
 
-df_dutys = pd.read_csv(dutys_path)
+df_dutys = pd.read_csv(dutys_path)[:-1]
 df_dutys = df_dutys.loc[:, ~df_dutys.columns.str.contains('^Unnamed')]
 
 dcx_seq = df_dutys['Dcx'].values
@@ -339,8 +339,37 @@ plt.imshow(
     aspect='equal'
 )
 plt.colorbar(label='Intensidad de Scattering (V) - CH2')
-plt.title('Reconstrucción 2D corregida (cinemática directa + sync por flybacks)')
+plt.title('Reconstrucción 2D interpolada')
 plt.xlabel('Posición X ($\\mu$m)')
 plt.ylabel('Posición Y ($\\mu$m)')
 plt.grid(False)
+plt.show()
+
+# ==========================================================================
+# 4. GRAFICACIÓN CRUDA (SIN INTERPOLACIÓN ESPACIAL)
+# ==========================================================================
+
+plt.figure(figsize=(10, 6))
+
+# Usamos scatter para plotear la nube de puntos crudos en sus coordenadas reales
+sc = plt.scatter(
+    x_real, 
+    y_real, 
+    c=scattering, 
+    cmap='viridis', 
+    s=7,           # Tamaño de los puntos (ajustar según la densidad, 2-10 suele funcionar)
+    marker='s',    # Usamos cuadrados ('s') para simular píxeles, o 'o' para círculos
+    alpha=0.9      # Ligera transparencia por si hay solapamiento
+)
+
+plt.colorbar(sc, label='Intensidad de Scattering (V) - CH2')
+plt.title('Reconstrucción sin interpolar')
+plt.xlabel('Posición X (µm)')
+plt.ylabel('Posición Y (µm)')
+
+# Forzar la relación de aspecto 1:1 para evitar que los discos de silicio se estiren
+plt.gca().set_aspect('equal', adjustable='box')
+plt.grid(False)
+
+plt.tight_layout()
 plt.show()

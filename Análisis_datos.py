@@ -46,14 +46,14 @@ NUM_PIXELS_Y = 180
 # 1. CARGA DE ARCHIVOS DE CALIBRACIÓN
 # ==========================================================================
 
-promedio_cross_x = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_x_calv1_0107.csv')
-promedio_cross_y = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_y_calv1_0107.csv')
+promedio_cross_x = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_x_calv1_0107.csv')
+promedio_cross_y = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_lin_y_calv1_0107.csv')
 
 promedio_cross_x = [promedio_cross_x['m'].mean(), 0]
 promedio_cross_y = [promedio_cross_y['m'].mean(), 0]
 
-datos_ajuste_x = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_x_calv1_0107.csv')
-datos_ajuste_y = pd.read_csv(fr'C:\Users\Usuario\Desktop\Facu\Labo 6\Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_y_calv1_0107.csv')
+datos_ajuste_x = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_x_calv1_0107.csv')
+datos_ajuste_y = pd.read_csv(fr'Laboratorio6\Calibración\Datos_ajuste\ajuste_cubico_y_calv1_0107.csv')
 
 promedio_x = datos_ajuste_x[['a', 'b', 'c', 'd']].mean()
 coefs_x = [coef for coef in promedio_x]
@@ -131,15 +131,15 @@ anchos_rampas_ms = anchos_rampas_muestras # Convertido a milisegundos
 def normalizar(arr):
     return (arr - np.min(arr)) / (np.max(arr) - np.min(arr))
 
-n_muestras_zoom = 500 
+n_muestras_zoom = 1000 
 
 fig1, ax1 = plt.subplots(figsize=(8, 6))
-ax1.set_title("Desfase temporal acumulativo (PC vs ESP32)", fontsize=12, fontweight='bold')
+ax1.set_title("Desfase entre señal programada y medida", fontsize=12, fontweight='bold')
 ax1.plot(normalizar(v_x_medido_raw[:n_muestras_zoom]), 
          label='Voltaje medido en X (CH1)', color='#1f77b4', linewidth=2)
 ax1.plot(normalizar(dcx_seq[:n_muestras_zoom]), 
          label='Duty Cycle programado en X', color='#ff7f0e', linestyle='--', linewidth=1.8)
-ax1.set_xlabel("Número de Muestra (Índice Crudo)", fontsize=10)
+ax1.set_xlabel("Índice", fontsize=10)
 ax1.set_ylabel("Señal Normalizada (u.a.)", fontsize=10)
 ax1.grid(True, linestyle=':', alpha=0.6)
 ax1.legend(loc='upper right', fontsize=9)
